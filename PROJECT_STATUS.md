@@ -11,8 +11,8 @@ Repository — https://github.com/mafzalkalwardev/mac-restore
 - [x] 6 review done (ten fixture checks)
 - [x] 7 media done (SVG and Mermaid)
 - [x] 8 README done
-- [ ] 9 ship pending
-- [ ] 10 closeout pending
+- [x] 9 ship done (v0.1.0)
+- [x] 10 closeout done (issue #1, macOS CI passed)
 
 ## Notes
 Browser publishing. No site for the CLI. Video, PNG rendering and graph index skipped because ffmpeg, Mermaid CLI and graphify were unavailable. No live Windows recovery was attempted.
