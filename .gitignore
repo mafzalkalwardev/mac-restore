@@ -1,6 +1,10 @@
-*
-!.gitignore
-!README.md
-!verify.sh
-!.env.example
 .env
+.env.*
+!.env.example
+*.pvm/
+*.hdd/
+*.hds
+*.iso
+.DS_Store
+*.key
+*.pem
