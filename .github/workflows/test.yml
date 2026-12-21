@@ -1,0 +1,11 @@
+name: Verify backup checker
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n verify.sh && bash -n test.sh
+      - run: bash test.sh
