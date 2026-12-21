@@ -1,6 +1,46 @@
-# Rebuild an Intel Mac with Parallels and Windows
+<p align="center"><img src="docs/media/logo.svg" width="98" alt="Two drives with a check mark"></p>
 
-This guide is public. It contains no VM, passwords, licenses, or backup data. Cloning it alone cannot restore Windows.
+# Mac Restore
+
+Compare a Parallels Windows backup before erasing your Intel Mac.
+
+## What it does
+
+Mac Restore checks a local Windows virtual machine against a copy you have already made. It compares regular files byte by byte using tools included with macOS. Leave both packages closed throughout the check. Keep a separate backup of shared Mac folders and test a restore before erasing anything.
+
+## What it can do
+
+- Check for configuration and disk data in both packages.
+- Detect extra, missing or changed files.
+- Reject symbolic links, special files and same-directory comparisons.
+
+## Who made it
+
+[Muhammad Afzal Kalwar](https://github.com/mafzalkalwardev) maintains this offline recovery checklist for Mac owners.
+
+## Workflow
+```mermaid
+flowchart LR
+  A[Shut down VM] --> B[Copy to external disk]
+  B --> C{Valid packages?}
+  C -->|No| D[Stop and investigate]
+  C -->|Yes| E{Contents match?}
+  E -->|No| D
+  E -->|Yes| F[Test restore on a copy]
+```
+
+## How to run
+
+Download the [release](https://github.com/mafzalkalwardev/mac-restore/releases) and open Terminal in the extracted directory.
+
+```bash
+bash verify.sh --help
+bash test.sh
+```
+
+The tests use disposable examples. A real check requires two absolute paths ending in .pvm. Exit 0 means matching file contents, 1 means a difference and 2 means invalid input or an incomplete check. Stop on any error. Allow time to read both disks in full.
+
+**Limits** — Requires a nonempty config.pvs and at least one nonempty .hds file in each bundle. Matching files cannot prove disk integrity, independent storage, permissions, extended attributes, activation or bootability. External disks referenced by a VM need separate backups.
 
 ## 1. Before erasing the Mac
 
@@ -10,7 +50,7 @@ This guide is public. It contains no VM, passwords, licenses, or backup data. Cl
 4. Connect a separate encrypted APFS drive with enough free space. In Finder use Go → Go to Folder → ~/Parallels. Copy the whole Windows 10.pvm package to the drive, including snapshots. Copy any separate virtual disks too. Shared Mac folders are outside the VM. Back up each Mac account separately.
 5. Verify the copy before erasing. Replace Backup with the drive name in Terminal and run from this guide's folder.
 
-    /bin/bash verify.sh "$HOME/Parallels/Windows 10.pvm" "/Volumes/Backup/Windows 10.pvm"
+        /bin/bash verify.sh "$HOME/Parallels/Windows 10.pvm" "/Volumes/Backup/Windows 10.pvm"
 
 6. If verification fails, stop. Check that you can unlock the backup independently. Ideally test a duplicate on a compatible Intel Mac before wiping. Disconnect the backup drive before erasing.
 
@@ -34,15 +74,21 @@ This guide is public. It contains no VM, passwords, licenses, or backup data. Cl
 
 ## 3. Keep secrets private
 
-No Actions workflow is needed. GitHub Actions secrets cannot be read back as a password vault. Never commit keys, VM packages, account exports or recovery codes, even temporarily. Keep licenses in a password manager accessible after a wipe.
+The test workflow uses synthetic data only. GitHub Actions secrets cannot be read back as a password vault. Never commit keys, VM packages, account exports or recovery codes, even temporarily. Keep licenses in a password manager accessible after a wipe.
 
-## Optional local paths
+## Project discovery
 
-Copy .env.example to .env and edit the two paths to match your Mac and external drive. Use only your own trusted shell assignments. No keys are required. From the project folder run:
+### What is Mac Restore?
+A local Bash command and a recovery checklist for Parallels Desktop on macOS. The [source repository](https://github.com/mafzalkalwardev/mac-restore) includes tests and a [runbook](docs/RUNBOOK.md). No online service receives the contents of your backup.
 
-```bash
-source ./.env
-/bin/bash verify.sh "$VM_PATH" "$BACKUP_PATH"
-```
+### What can it check?
+It compares names, directories and regular file contents. It never starts Windows or erases your Mac.
 
-Keep .env private. Never upload it via the browser.
+### Who is it for?
+People moving a Windows VM to separate storage before a Mac reset.
+
+## License
+[MIT](LICENSE.md) covers this project. Windows and Parallels have separate licenses.
+
+## Creator
+[Muhammad Afzal Kalwar · @mafzalkalwardev](https://github.com/mafzalkalwardev) · Rust and Python automation engineer · Founder, INDUS Web Agency

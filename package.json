@@ -1,0 +1,11 @@
+{
+  "name": "mac-restore",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "bash verify.sh --help",
+    "lint": "bash -n verify.sh && bash -n test.sh",
+    "test": "bash test.sh",
+    "build": "bash -n verify.sh && bash verify.sh --help"
+  }
+}
